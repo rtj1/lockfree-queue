@@ -1,0 +1,28 @@
+[package]
+name = "lockfree-queue"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance lock-free concurrent queues"
+license = "MIT"
+keywords = ["lock-free", "concurrent", "queue", "performance"]
+categories = ["concurrency", "data-structures"]
+
+[dependencies]
+crossbeam-utils = "0.8"  # For CachePadded
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = "0.8"
+
+[[bench]]
+name = "queue_bench"
+harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[profile.bench]
+lto = true
+codegen-units = 1
